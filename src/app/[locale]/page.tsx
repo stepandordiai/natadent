@@ -182,12 +182,6 @@ export default async function Home({
 								Pod Hroby 1026, 280 02 Kolín 2
 							</a>
 						</div>
-						{/* <a
-						href="https://natadent.xdent.cz/wizard/clinic-selection"
-						target="_blank"
-					>
-						Objednat online
-					</a> */}
 						<a
 							className="link-btn"
 							href="https://natadent.xdent.cz/wizard/clinic-selection"
@@ -201,23 +195,6 @@ export default async function Home({
 					</div>
 					<div className="home__services" id="sluzby">
 						<h2 className="home__services-title">{t("services_title")}</h2>
-						{/* <input
-							className="home__services-search"
-							// onInput={(e) => {
-							// 	setSearch(e.target.value);
-							// }}
-							type="text"
-							placeholder={t("home.services_search_placeholder")}
-						/>
-						<p className="home__services-no-result-pop-up">
-							<img
-								src="/logo/tooth.png"
-								width={300}
-								height={300}
-								alt="Prozubik Logo"
-							/>
-							<span>{t("home.services_no_result_pop_up")}</span>
-						</p> */}
 						<div>
 							{services.map((s, i) => {
 								if (i % 2 === 0) {
@@ -261,61 +238,7 @@ export default async function Home({
 								}
 							})}
 						</div>
-						{/* <div className="home__services-grid">
-							{services
-								.filter((service) => {
-									return search.toLowerCase().trim() === ""
-										? service
-										: t(service.name)
-												.toLowerCase()
-												.includes(search.toLowerCase());
-								})
-								.map((service) => {
-									return (
-										<Link
-											key={service.id}
-											href={`/sluzby/${service.id}`}
-											className="home__service js-service"
-										>
-											<h3>{t(service.name)}</h3>
-											<p>{t(service.desc)}</p>
-										</Link>
-									);
-								})}
-						</div> */}
 					</div>
-					{/* <div className="faq" id="casto-kladene-otazky">
-						<h2 className="faq__title">{t("faq_title")}</h2>
-						<div className="faq__list">
-							<div className="faq__item">
-								<button className="faq__btn js-faq__btn">
-									<span className="faq__btn-txt">{t("home.question_1")}</span>
-									<div className="faq__btn-icon"></div>
-								</button>
-								<div className="grid-dropdown">
-									<p className="grid-dropdown__details">{t("home.answer_1")}</p>
-								</div>
-							</div>
-							<div className="faq__item">
-								<button className="faq__btn js-faq__btn">
-									<span className="faq__btn-txt">{t("home.question_2")}</span>
-									<div className="faq__btn-icon"></div>
-								</button>
-								<div className="grid-dropdown">
-									<p className="grid-dropdown__details">{t("home.answer_2")}</p>
-								</div>
-							</div>
-							<div className="faq__item">
-								<button className="faq__btn js-faq__btn">
-									<span className="faq__btn-txt">{t("home.question_3")}</span>
-									<div className="faq__btn-icon"></div>
-								</button>
-								<div className="grid-dropdown">
-									<p className="grid-dropdown__details">{t("home.answer_3")}</p>
-								</div>
-							</div>
-						</div>
-					</div> */}
 				</Container>
 			</main>
 		</>

@@ -10,6 +10,7 @@ import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import "@/styles/globals.scss";
+import PageLoader from "@/components/PageLoader/PageLoader";
 
 const lexend = Lexend({
 	variable: "--montserrat-font",
@@ -47,14 +48,14 @@ export default async function LocaleLayout({
 	return (
 		<html lang={locale} className={lexend.variable}>
 			<body>
-				<Loading />
-				<Banner />
+				{/* <Loading /> */}
 				<NextIntlClientProvider locale={locale}>
-					<div className="wrapper" style={{ display: "none" }}>
+					<PageLoader>
+						<Banner />
 						<Header />
 						{children}
 						<Footer />
-					</div>
+					</PageLoader>
 				</NextIntlClientProvider>
 			</body>
 		</html>

@@ -48,7 +48,7 @@ export default async function PriceList({
 			<Container>
 				<Breadcrumbs title={t("price_list_title")} url={`/${locale}/cenik`} />
 				<h1 className="page__title">{t("price_list_title")}</h1>
-				<PriceListClient />;
+				<PriceListClient />
 			</Container>
 		</main>
 	);

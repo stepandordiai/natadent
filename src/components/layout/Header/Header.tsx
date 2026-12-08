@@ -5,9 +5,10 @@ import LngSelect from "@/components/common/LngSelect/LngSelect";
 import { useState } from "react";
 import Container from "@/components/Container/Container";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import "./Header.scss";
+import { usePathname } from "@/i18n/navigation";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
+import { EMAIL, TEL } from "@/lib/constants";
+import "./Header.scss";
 
 const Header = () => {
 	const t = useTranslations();
@@ -21,44 +22,9 @@ const Header = () => {
 	const inactiveMenuDdLink = "menu__dd-link js-menu__link";
 	const activeMenuDdLink = "menu__dd-link js-menu__link menu__link--active";
 
-	// const menuDropdownWrapper = document.querySelectorAll(".menu-dd__wrapper");
-	// const menuNavBtnIcon = document.querySelectorAll(".menu__nav-btn-icon");
-
-	// // burger-btn
-
 	function handleMenu() {
 		setIsMenuActive((prev) => !prev);
-		// menuDropdownWrapper.forEach((wrapper) => {
-		// 	wrapper.classList.remove("menu-dd__wrapper--active");
-		// });
-		// menuNavBtnIcon.forEach((icon) => {
-		// 	icon.classList.remove("menu__nav-btn-icon--active");
-		// });
 	}
-
-	// // menu
-
-	// useEffect(() => {
-	// 	const menuDropdownWrapper = document.querySelectorAll(".menu-dd__wrapper");
-	// 	const menuNavBtnIcon = document.querySelectorAll(".menu__nav-btn-icon");
-	// 	document.querySelectorAll(".menu-dd__btn").forEach((btn, index) => {
-	// 		btn.addEventListener("click", () => {
-	// 			menuDropdownWrapper[index].classList.toggle("menu-dd__wrapper--active");
-	// 			menuNavBtnIcon[index].classList.toggle("menu__nav-btn-icon--active");
-	// 		});
-	// 	});
-
-	// 	document.querySelectorAll(".js-menu__link").forEach((link) => {
-	// 		link.addEventListener("click", () => {
-	// 			menuDropdownWrapper.forEach((wrapper) => {
-	// 				wrapper.classList.remove("menu-dd__wrapper--active");
-	// 			});
-	// 			menuNavBtnIcon.forEach((icon) => {
-	// 				icon.classList.remove("menu__nav-btn-icon--active");
-	// 			});
-	// 		});
-	// 	});
-	// }, []);
 
 	const handleMenuDd = () => {
 		setMenuDdExpanded((prev) => !prev);
@@ -73,12 +39,12 @@ const Header = () => {
 		<header className="header">
 			<Container>
 				<div className="header-top">
-					<a href="mailto:info@natadent.cz">info@natadent.cz</a>
-					<a href="tel:+420773853539">+420 773 853 539</a>
+					<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+					<a href={`tel:${TEL}`}>{TEL}</a>
 				</div>
 				<div className="header-bottom">
 					<Link className="header-bottom__logo" href="/">
-						<img src="/logo/tooth.png" alt="Natadent logo" />
+						<img src="/logo/tooth.png" alt="" />
 						<span>Natadent</span>
 					</Link>
 					<nav className="nav">
@@ -173,106 +139,101 @@ const Header = () => {
 						</span>
 					</button>
 				</div>
-				<nav className={isMenuActive ? "menu menu--active" : "menu"}>
-					<ul className="menu-list">
-						<li className="menu-item">
-							<Link
-								onClick={() => setIsMenuActive(false)}
-								className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
-								href="/"
-							>
-								<span>{t("home_title")}</span>
-							</Link>
-						</li>
-						<li className="menu-item">
-							<button
-								onClick={handleMenuDd}
-								type="button"
-								className="menu-dd__btn"
-							>
-								<span className="menu__nav-btn-txt">{t("about_us_title")}</span>
-								<span className="menu__nav-btn-icon"></span>
-							</button>
-							<div
-								className={`menu-dd__wrapper ${menuDdExpanded ? "menu-dd__wrapper--expanded" : ""}`}
-							>
-								<div className="menu-dd">
-									<Link
-										onClick={handleMenuOnLinkClick}
-										className={
-											pathname === "/cenik"
-												? activeMenuDdLink
-												: inactiveMenuDdLink
-										}
-										href="/cenik"
-									>
-										{t("price_list_title")}
-									</Link>
-									<Link
-										onClick={handleMenuOnLinkClick}
-										className={
-											pathname === "/galerie-usmevu"
-												? activeMenuDdLink
-												: inactiveMenuDdLink
-										}
-										href="/galerie-usmevu"
-									>
-										{t("smile_gallery_title")}
-									</Link>
-									<Link
-										onClick={handleMenuOnLinkClick}
-										className={
-											pathname === "/nase-klinika"
-												? activeMenuDdLink
-												: inactiveMenuDdLink
-										}
-										href="/nase-klinika"
-									>
-										Naše klinika
-									</Link>
+				<div className={isMenuActive ? "menu menu--active" : "menu"}>
+					<nav className="menu__nav">
+						<ul className="menu-list">
+							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
+									href="/"
+								>
+									<span>{t("home_title")}</span>
+								</Link>
+							</li>
+							<li className="menu-item">
+								<button
+									onClick={handleMenuDd}
+									type="button"
+									className="menu-dd__btn"
+								>
+									<span className="menu__nav-btn-txt">
+										{t("about_us_title")}
+									</span>
+									<span className="menu__nav-btn-icon"></span>
+								</button>
+								<div
+									className={`menu-dd__wrapper ${menuDdExpanded ? "menu-dd__wrapper--expanded" : ""}`}
+								>
+									<div className="menu-dd">
+										<Link
+											onClick={handleMenuOnLinkClick}
+											className={
+												pathname === "/cenik"
+													? activeMenuDdLink
+													: inactiveMenuDdLink
+											}
+											href="/cenik"
+										>
+											{t("price_list_title")}
+										</Link>
+										<Link
+											onClick={handleMenuOnLinkClick}
+											className={
+												pathname === "/galerie-usmevu"
+													? activeMenuDdLink
+													: inactiveMenuDdLink
+											}
+											href="/galerie-usmevu"
+										>
+											{t("smile_gallery_title")}
+										</Link>
+										<Link
+											onClick={handleMenuOnLinkClick}
+											className={
+												pathname === "/nase-klinika"
+													? activeMenuDdLink
+													: inactiveMenuDdLink
+											}
+											href="/nase-klinika"
+										>
+											Naše klinika
+										</Link>
+									</div>
 								</div>
-							</div>
-						</li>
-						{/* <li className="menu-item">
-							<button className="menu-dd__btn">
-								<span className="menu__nav-btn-txt">{t("services_title")}</span>
-								<span className="menu__nav-btn-icon"></span>
-							</button>
-							<div className="menu-dd__wrapper">
-								<div className="menu-dd"></div>
-							</div>
-						</li> */}
-						<li className="menu-item">
-							<Link
-								onClick={() => setIsMenuActive(false)}
-								className={`menu-nav__link ${pathname === "/ordinacni-hodiny" ? "menu-nav__link--active" : ""}`}
-								href="/ordinacni-hodiny"
-							>
-								<span>Ordinační hodiny</span>
-							</Link>
-						</li>
-						<li className="menu-item">
-							<Link
-								onClick={() => setIsMenuActive(false)}
-								className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
-								href="/kontakty"
-							>
-								<span>{t("contacts_title")}</span>
-							</Link>
-						</li>
-					</ul>
-					<a
-						onClick={() => setIsMenuActive(false)}
-						className="link-btn"
-						href="https://natadent.xdent.cz/wizard/clinic-selection"
-						target="_blank"
-					>
-						<span>Objednat online</span>
-						<span>
-							<ArrowRightIcon />
-						</span>
-					</a>
-				</nav>
+							</li>
+							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/ordinacni-hodiny" ? "menu-nav__link--active" : ""}`}
+									href="/ordinacni-hodiny"
+								>
+									<span>Ordinační hodiny</span>
+								</Link>
+							</li>
+							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
+									href="/kontakty"
+								>
+									<span>{t("contacts_title")}</span>
+								</Link>
+							</li>
+						</ul>
+						<a
+							onClick={() => setIsMenuActive(false)}
+							className="link-btn"
+							href="https://natadent.xdent.cz/wizard/clinic-selection"
+							target="_blank"
+						>
+							<span>Objednat online</span>
+							<span>
+								<ArrowRightIcon />
+							</span>
+						</a>
+					</nav>
+				</div>
 			</Container>
 		</header>
 	);
