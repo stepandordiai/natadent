@@ -1,10 +1,6 @@
 @use "reset" as *;
 @use "variables" as *;
 
-html {
-	scroll-behavior: smooth;
-}
-
 .wrapper--hidden {
 	display: none;
 }

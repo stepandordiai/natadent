@@ -16,6 +16,9 @@
 	"openMenu": "Otevřít menu",
 	"closeMenu": "Zavřít menu",
 	"scrollToTop": "Posunout nahoru",
+	"tel": "Telefonní číslo",
+	"whereWeAre": "Kde jsme",
+	"bookOnline": "Objednat online",
 
 	"service_1": "Stomatologie",
 	"service_desc_1": "Pečujeme o váš úsměv komplexně – zdraví a krása zubů v každém věku.",
@@ -49,6 +52,11 @@
 	"service_desc_15": "V naší vlastní laboratoři se postaráme o rychlou a kvalitní výrobu protetiky.",
 
 	"home": {
+		"meta": {
+			"title": "Zubní klinika Kolín | Natadent – moderní stomatologie",
+			"description": "Zubní klinika Natadent v Kolíně. Bezbolestné ošetření s analgosedací i v celkové anestezii, dentální hygiena, bělení a další služby. Objednejte se online."
+		},
+		"heading": "Zubní klinika Natadent v Kolíně",
 		"title": "Záleží nám na tvém úsměvu",
 		"secondary_title": "Zubní klinika v Kolíně",
 		"services_btn": "Zobrazit služby",

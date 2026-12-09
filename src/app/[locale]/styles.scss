@@ -1,10 +1,11 @@
 @use "@/styles/mixins" as *;
 
 .home-top {
-	position: relative;
+	// position: relative;
+	// z-index: 1;
 	@include flex-center;
 	flex-direction: column;
-	height: 100svh;
+	min-height: calc(100svh - 80px);
 	row-gap: 30px;
 	overflow: hidden;
 }

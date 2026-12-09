@@ -16,6 +16,9 @@
 	"openMenu": "Відкрити меню",
 	"closeMenu": "Закрити меню",
 	"scrollToTop": "Прокрутити нагору",
+	"tel": "Номер телефону",
+	"whereWeAre": "Де ми знаходимося",
+	"bookOnline": "Записатися онлайн",
 
 	"service_1": "Stomatologie",
 	"service_desc_1": "Pečujeme o váš úsměv komplexně – zdraví a krása zubů v každém věku.",
@@ -49,6 +52,11 @@
 	"service_desc_15": "V naší vlastní laboratoři se postaráme o rychlou a kvalitní výrobu protetiky.",
 
 	"home": {
+		"meta": {
+			"title": "Стоматологічна клініка в Коліні | Natadent – сучасна стоматологія",
+			"description": "Стоматологічна клініка Natadent у Коліні. Безболісне лікування із седацією або під загальним наркозом, гігієна, відбілювання та інші послуги. Запишіться онлайн."
+		},
+		"heading": "Стоматологічна клініка Natadent у Коліні",
 		"title": "Ми дбаємо про вашу усмішку",
 		"secondary_title": "Зубна клініка в місті Колін",
 		"services_btn": "Наші сервіси",

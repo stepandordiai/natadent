@@ -67,7 +67,8 @@ const LngSelect = () => {
 				className="lang-select__btn"
 			>
 				<span className="lang-select__btn-value">{selectedLng?.label}</span>
-				<div className="lang-select__btn-icon"></div>
+				{/* <div className="lang-select__btn-icon"></div> */}
+				<img width={20} height={20} src={selectedLng.imgSrc} alt="" />
 			</button>
 			<ul
 				className={classNames("lang-select__list", {

@@ -48,15 +48,35 @@ const Header = () => {
 						<span>Natadent</span>
 					</Link>
 					<nav className="nav">
-						<div>
-							<Link
-								className={pathname === "/" ? activeLink : inactiveLink}
-								href="/"
-							>
-								{t("home_title")}
-							</Link>
-						</div>
-						<div className="nav__dd-wrapper">
+						<Link
+							className={pathname === "/" ? activeLink : inactiveLink}
+							href="/"
+						>
+							{t("home_title")}
+						</Link>
+						<Link
+							className={pathname === "/cenik" ? activeLink : inactiveLink}
+							href="/cenik"
+						>
+							{t("price_list_title")}
+						</Link>
+						<Link
+							className={
+								pathname === "/galerie-usmevu" ? activeLink : inactiveLink
+							}
+							href="/galerie-usmevu"
+						>
+							{t("smile_gallery_title")}
+						</Link>
+						<Link
+							className={
+								pathname === "/nase-klinika" ? activeLink : inactiveLink
+							}
+							href="/nase-klinika"
+						>
+							Naše klinika
+						</Link>
+						{/* <div className="nav__dd-wrapper">
 							<button
 								onClick={handleMenuDd}
 								type="button"
@@ -66,12 +86,6 @@ const Header = () => {
 								<span className="nav__dd-btn-icon"></span>
 							</button>
 							<div className="nav__dd">
-								<Link
-									className={pathname === "/cenik" ? activeLink : inactiveLink}
-									href="/cenik"
-								>
-									{t("price_list_title")}
-								</Link>
 								<Link
 									className={
 										pathname === "/galerie-usmevu" ? activeLink : inactiveLink
@@ -89,7 +103,7 @@ const Header = () => {
 									Naše klinika
 								</Link>
 							</div>
-						</div>
+						</div> */}
 						{/* <div className="nav__dd-wrapper">
 							<div className="nav__dd-btn">
 								<span>{t("services_title")}</span>
@@ -152,6 +166,33 @@ const Header = () => {
 								</Link>
 							</li>
 							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/cenik" ? "menu-nav__link--active" : ""}`}
+									href="/cenik"
+								>
+									{t("price_list_title")}
+								</Link>
+							</li>
+							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/galerie-usmevu" ? "menu-nav__link--active" : ""}`}
+									href="/galerie-usmevu"
+								>
+									{t("smile_gallery_title")}
+								</Link>
+							</li>
+							<li className="menu-item">
+								<Link
+									onClick={() => setIsMenuActive(false)}
+									className={`menu-nav__link ${pathname === "/nase-klinika" ? "menu-nav__link--active" : ""}`}
+									href="/nase-klinika"
+								>
+									Naše klinika
+								</Link>
+							</li>
+							{/* <li className="menu-item">
 								<button
 									onClick={handleMenuDd}
 									type="button"
@@ -169,28 +210,6 @@ const Header = () => {
 										<Link
 											onClick={handleMenuOnLinkClick}
 											className={
-												pathname === "/cenik"
-													? activeMenuDdLink
-													: inactiveMenuDdLink
-											}
-											href="/cenik"
-										>
-											{t("price_list_title")}
-										</Link>
-										<Link
-											onClick={handleMenuOnLinkClick}
-											className={
-												pathname === "/galerie-usmevu"
-													? activeMenuDdLink
-													: inactiveMenuDdLink
-											}
-											href="/galerie-usmevu"
-										>
-											{t("smile_gallery_title")}
-										</Link>
-										<Link
-											onClick={handleMenuOnLinkClick}
-											className={
 												pathname === "/nase-klinika"
 													? activeMenuDdLink
 													: inactiveMenuDdLink
@@ -201,7 +220,7 @@ const Header = () => {
 										</Link>
 									</div>
 								</div>
-							</li>
+							</li> */}
 							<li className="menu-item">
 								<Link
 									onClick={() => setIsMenuActive(false)}
@@ -214,24 +233,26 @@ const Header = () => {
 							<li className="menu-item">
 								<Link
 									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
+									className={`menu-nav__link ${pathname === "/kontakty" ? "menu-nav__link--active" : ""}`}
 									href="/kontakty"
 								>
 									<span>{t("contacts_title")}</span>
 								</Link>
 							</li>
 						</ul>
-						<a
-							onClick={() => setIsMenuActive(false)}
-							className="link-btn"
-							href="https://natadent.xdent.cz/wizard/clinic-selection"
-							target="_blank"
-						>
-							<span>Objednat online</span>
-							<span>
-								<ArrowRightIcon />
-							</span>
-						</a>
+						<div style={{ padding: "0 15px 15px" }}>
+							<a
+								onClick={() => setIsMenuActive(false)}
+								className="link-btn"
+								href="https://natadent.xdent.cz/wizard/clinic-selection"
+								target="_blank"
+							>
+								<span>Objednat online</span>
+								<span>
+									<ArrowRightIcon />
+								</span>
+							</a>
+						</div>
 					</nav>
 				</div>
 			</Container>

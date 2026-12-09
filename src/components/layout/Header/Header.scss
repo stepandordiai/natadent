@@ -1,8 +1,8 @@
 @use "@/styles/mixins" as *;
 
 .header {
-	width: 100%;
-	// padding: 0 30px;
+	position: relative;
+	z-index: 100;
 	opacity: 0;
 	animation: revealHome 1s forwards;
 }
@@ -13,11 +13,13 @@
 	}
 }
 
-.header-top {
-	padding: 0 30px;
-	min-height: 30px;
+.header-top,
+.header-bottom {
+	padding: 5px 30px;
 	@include flex-between-center;
+}
 
+.header-top {
 	a {
 		transition: color 0.15s;
 
@@ -25,12 +27,6 @@
 			color: var(--accent-clr);
 		}
 	}
-}
-
-.header-bottom {
-	padding: 0 30px;
-	min-height: 100px;
-	@include flex-between-center;
 }
 
 .header-bottom__logo {
@@ -47,7 +43,8 @@
 
 .nav {
 	@include flex-between-center;
-	width: 50%;
+	display: flex;
+	gap: 5px;
 }
 
 .nav__link {
@@ -69,6 +66,7 @@
 // dd is a shorthand for dropdown
 .nav__dd-wrapper {
 	position: relative;
+	z-index: 100;
 }
 
 .nav__dd-btn {
@@ -99,6 +97,7 @@
 
 .nav__dd {
 	position: absolute;
+	z-index: 100;
 	left: 50%;
 	transform: translate(-50%, 30px);
 	width: max-content;
@@ -193,13 +192,13 @@
 .menu {
 	display: grid;
 	grid-template-rows: 0fr;
-	background: var(--accent-clr);
+	background: #fff;
 
-	padding: 0 15px;
+	// padding: 0 15px;
 	transition: all 0.5s ease;
 
 	&--active {
-		padding: 15px;
+		// padding: 15px;
 		grid-template-rows: 1fr;
 	}
 }
@@ -207,12 +206,9 @@
 .menu__nav {
 	display: flex;
 	flex-direction: column;
+	// gap: 15px;
+
 	overflow: hidden;
-	// min-height: calc(100svh - 130px);
-	// padding: 0 15px 30px 15px;
-	// transform: translateY(30px);
-	// opacity: 0;
-	// pointer-events: none;
 	transition:
 		opacity 0.6s,
 		transform 0.6s;
@@ -224,24 +220,24 @@
 	pointer-events: all;
 }
 
-.menu-item {
-	border-bottom: 1px solid var(--accent-clr);
-	padding: 10px 0;
+.menu-list {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	padding: 15px;
 }
 
 .menu-nav__link {
-	font-size: 1.25rem;
 	font-weight: 500;
 	padding: 10px 0;
 	@include flex-between-center;
 	transition: color 0.15s;
-
-	&:hover {
-		// color: var(--accent-clr);
-	}
+	padding: 0.875rem;
+	border-radius: 24px;
+	background: var(--bg-clr);
 
 	&--active {
-		// color: var(--accent-clr);
+		background: var(--accent-clr);
 	}
 }
 
@@ -310,22 +306,20 @@
 	}
 }
 
-@media (max-width: 800px) {
-	.burger-btn__wrapper {
-		display: flex;
-	}
-}
-
 @media (max-width: 900px) {
 	.header-top,
 	.header-bottom {
-		padding: 0 15px;
+		padding: 5px 15px;
 	}
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
 	.nav {
 		display: none;
+	}
+
+	.burger-btn__wrapper {
+		display: flex;
 	}
 }
 

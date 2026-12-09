@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import Container from "@/components/Container/Container";
 import CopyBtn from "@/components/CopyBtn/CopyBtn";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { usePathname } from "next/navigation";
 import "./Footer.scss";
 
@@ -82,6 +82,16 @@ const Footer = () => {
 							<li>
 								<Link
 									className={
+										pathname === "/ordinacni-hodiny" ? activeLink : inactiveLink
+									}
+									href="/ordinacni-hodiny"
+								>
+									Ordinační hodiny
+								</Link>
+							</li>
+							<li>
+								<Link
+									className={
 										pathname === "/kontakty" ? activeLink : inactiveLink
 									}
 									href="/kontakty"
@@ -89,31 +99,11 @@ const Footer = () => {
 									{t("contacts_title")}
 								</Link>
 							</li>
-							<li>
-								<Link className="footer__link" href="/#služby">
-									{t("services_title")}
-								</Link>
-							</li>
-							<li>
-								<Link className="footer__link" href="/#casto-kladene-otazky">
-									{t("faq_title")}
-								</Link>
-							</li>
 						</ul>
 					</div>
 					<div className="footer-middle__nav-list-wrapper">
 						<p>{t("about_us_title")}</p>
 						<ul>
-							<li>
-								<Link
-									className={
-										pathname === "/nas-tym" ? activeLink : inactiveLink
-									}
-									href="/nas-tym"
-								>
-									{t("our_team_title")}
-								</Link>
-							</li>
 							<li>
 								<Link
 									className={pathname === "/cenik" ? activeLink : inactiveLink}
@@ -141,10 +131,6 @@ const Footer = () => {
 								</Link>
 							</li>
 						</ul>
-					</div>
-					<div className="footer-middle__nav-list-wrapper">
-						<p>{t("services_title")}</p>
-						<ul></ul>
 					</div>
 					<div className="footer-middle__contacts-wrapper">
 						<p>{t("contacts_title")}</p>
@@ -180,7 +166,7 @@ const Footer = () => {
 					</div>
 				</div>
 				<div className="footer-bottom">
-					<p>&copy; {new Date().getFullYear()} NATADENT s.r.o.</p>
+					<p>&copy; 2025-{new Date().getFullYear()} NATADENT s.r.o.</p>
 					<p>{t("footer.rights")}.</p>
 					<p>
 						Website created by{" "}
@@ -188,7 +174,6 @@ const Footer = () => {
 							className="footer__creator-link"
 							href="https://www.heeeyooo.com"
 							target="_blank"
-							// TODO: learn this
 							rel="noopener noreferrer"
 						>
 							heeeyooo studio

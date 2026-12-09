@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/Container/Container";
 import CopyBtn from "@/components/CopyBtn/CopyBtn";
 import type { Metadata } from "next";
-import { BASE_URL } from "@/lib/constants";
+import { BASE_URL, TEL } from "@/lib/constants";
 import { routing } from "@/i18n/routing";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import "./styles.scss";
@@ -66,15 +66,15 @@ export async function generateMetadata({
 	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
 	const { locale } = await params;
-	const t = await getTranslations({ locale });
+	const t = await getTranslations({ locale, namespace: "home.meta" });
 
 	const languages = Object.fromEntries(
 		routing.locales.map((l) => [l, `${BASE_URL}/${l}/`]),
 	);
 	return {
-		title: `${t("home.secondary_title")}`,
-		description:
-			"Moderní zubní klinika v Kolíně. Nabízíme bezbolestné ortodontické ošetření pomocí analgosedace i celkové anestezie. Komfortní prostředí, profesionální péče a dostupné služby pro zdravý úsměv.",
+		// TODO: learn this
+		title: { absolute: t("title") },
+		description: t("description"),
 		alternates: {
 			canonical: `${BASE_URL}/${locale}/`,
 			languages: {
@@ -155,7 +155,7 @@ export default async function Home({
 								alt="Natadent logo"
 							/>
 						</div>
-						<h1 className="home-top__title">Zubní klinika Natadent</h1>
+						<h1 className="home-top__title">{t("home.heading")}</h1>
 						<div className="home-container">
 							<p style={{ fontWeight: 500, marginBottom: 5 }}>
 								NATADENT s.r.o.
@@ -163,17 +163,17 @@ export default async function Home({
 							<p style={{ marginBottom: 5 }}>
 								IČO <CopyBtn />
 							</p>
-							<p style={{ fontWeight: 500, marginBottom: 5 }}>
-								Telefonní číslo
-							</p>
+							<p style={{ fontWeight: 500, marginBottom: 5 }}>{t("tel")}</p>
 							<a
 								style={{ marginBottom: 5 }}
 								className="link"
-								href="tel:+420773853539"
+								href={`tel:${TEL}`}
 							>
-								+420 773 853 539
+								{TEL}
 							</a>
-							<p style={{ fontWeight: 500, marginBottom: 5 }}>Kde jsme</p>
+							<p style={{ fontWeight: 500, marginBottom: 5 }}>
+								{t("whereWeAre")}
+							</p>
 							<a
 								className="link"
 								href="https://maps.app.goo.gl/z5moH8T3Wa4Wmt2s5"
@@ -187,7 +187,7 @@ export default async function Home({
 							href="https://natadent.xdent.cz/wizard/clinic-selection"
 							target="_blank"
 						>
-							<span>Objednat online</span>
+							<span>{t("bookOnline")}</span>
 							<span>
 								<ArrowRightIcon size={20} />
 							</span>
