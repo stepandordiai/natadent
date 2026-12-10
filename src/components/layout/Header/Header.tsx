@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname } from "@/i18n/navigation";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import { EMAIL, TEL } from "@/lib/constants";
+import pages from "@/data/pages.json";
 import "./Header.scss";
 
 const Header = () => {
@@ -48,90 +49,19 @@ const Header = () => {
 						<span>Natadent</span>
 					</Link>
 					<nav className="nav">
-						<Link
-							className={pathname === "/" ? activeLink : inactiveLink}
-							href="/"
-						>
-							{t("home_title")}
-						</Link>
-						<Link
-							className={pathname === "/cenik" ? activeLink : inactiveLink}
-							href="/cenik"
-						>
-							{t("price_list_title")}
-						</Link>
-						<Link
-							className={
-								pathname === "/galerie-usmevu" ? activeLink : inactiveLink
-							}
-							href="/galerie-usmevu"
-						>
-							{t("smile_gallery_title")}
-						</Link>
-						<Link
-							className={
-								pathname === "/nase-klinika" ? activeLink : inactiveLink
-							}
-							href="/nase-klinika"
-						>
-							Naše klinika
-						</Link>
-						{/* <div className="nav__dd-wrapper">
-							<button
-								onClick={handleMenuDd}
-								type="button"
-								className="nav__dd-btn"
-							>
-								<span>{t("about_us_title")}</span>
-								<span className="nav__dd-btn-icon"></span>
-							</button>
-							<div className="nav__dd">
+						{pages.map((page) => {
+							return (
 								<Link
-									className={
-										pathname === "/galerie-usmevu" ? activeLink : inactiveLink
-									}
-									href="/galerie-usmevu"
+									key={page.label}
+									className={pathname === page.path ? activeLink : inactiveLink}
+									href={page.path}
 								>
-									{t("smile_gallery_title")}
+									{t(page.label)}
 								</Link>
-								<Link
-									className={
-										pathname === "/nase-klinika" ? activeLink : inactiveLink
-									}
-									href="/nase-klinika"
-								>
-									Naše klinika
-								</Link>
-							</div>
-						</div> */}
-						{/* <div className="nav__dd-wrapper">
-							<div className="nav__dd-btn">
-								<span>{t("services_title")}</span>
-								<span className="nav__dd-btn-icon"></span>
-							</div>
-							<div className="nav__dd"></div>
-						</div> */}
-						<div>
-							<Link
-								className={
-									pathname === "/ordinacni-hodiny" ? activeLink : inactiveLink
-								}
-								href="/ordinacni-hodiny"
-							>
-								Ordinační hodiny
-							</Link>
-						</div>
-						<div>
-							<Link
-								className={pathname === "/kontakty" ? activeLink : inactiveLink}
-								href="/kontakty"
-							>
-								{t("contacts_title")}
-							</Link>
-						</div>
+							);
+						})}
 					</nav>
 					<LngSelect />
-					{/* menu-btn */}
 					<button
 						className="burger-btn__wrapper"
 						onClick={handleMenu}
@@ -156,89 +86,20 @@ const Header = () => {
 				<div className={isMenuActive ? "menu menu--active" : "menu"}>
 					<nav className="menu__nav">
 						<ul className="menu-list">
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/" ? "menu-nav__link--active" : ""}`}
-									href="/"
-								>
-									<span>{t("home_title")}</span>
-								</Link>
-							</li>
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/cenik" ? "menu-nav__link--active" : ""}`}
-									href="/cenik"
-								>
-									{t("price_list_title")}
-								</Link>
-							</li>
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/galerie-usmevu" ? "menu-nav__link--active" : ""}`}
-									href="/galerie-usmevu"
-								>
-									{t("smile_gallery_title")}
-								</Link>
-							</li>
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/nase-klinika" ? "menu-nav__link--active" : ""}`}
-									href="/nase-klinika"
-								>
-									Naše klinika
-								</Link>
-							</li>
-							{/* <li className="menu-item">
-								<button
-									onClick={handleMenuDd}
-									type="button"
-									className="menu-dd__btn"
-								>
-									<span className="menu__nav-btn-txt">
-										{t("about_us_title")}
-									</span>
-									<span className="menu__nav-btn-icon"></span>
-								</button>
-								<div
-									className={`menu-dd__wrapper ${menuDdExpanded ? "menu-dd__wrapper--expanded" : ""}`}
-								>
-									<div className="menu-dd">
+							{pages.map((page) => {
+								return (
+									<li key={page.label} className="menu-item">
 										<Link
-											onClick={handleMenuOnLinkClick}
 											className={
-												pathname === "/nase-klinika"
-													? activeMenuDdLink
-													: inactiveMenuDdLink
+												pathname === page.path ? activeLink : inactiveLink
 											}
-											href="/nase-klinika"
+											href={page.path}
 										>
-											Naše klinika
+											{t(page.label)}
 										</Link>
-									</div>
-								</div>
-							</li> */}
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/ordinacni-hodiny" ? "menu-nav__link--active" : ""}`}
-									href="/ordinacni-hodiny"
-								>
-									<span>Ordinační hodiny</span>
-								</Link>
-							</li>
-							<li className="menu-item">
-								<Link
-									onClick={() => setIsMenuActive(false)}
-									className={`menu-nav__link ${pathname === "/kontakty" ? "menu-nav__link--active" : ""}`}
-									href="/kontakty"
-								>
-									<span>{t("contacts_title")}</span>
-								</Link>
-							</li>
+									</li>
+								);
+							})}
 						</ul>
 						<div style={{ padding: "0 15px 15px" }}>
 							<a

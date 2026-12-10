@@ -1,6 +1,8 @@
 {
 	"nav": {
-		"ourClinic": "Naše klinika"
+		"ourClinic": "Naše klinika",
+		"openingHours": "Ordinační hodiny",
+		"privacyPolicy": "Zásady ochrany osobních údajů"
 	},
 
 	"home_title": "Úvod",
@@ -224,8 +226,8 @@
 
 	"workingHours": {
 		"meta": {
-			"title": "Ordinační hodiny týmu",
-			"description": "Přehled ordinačních hodin jednotlivých lékařů a členů týmu kliniky Natadent v Kolíně. Podívejte se, kdy ordinují naši stomatologové a specialisté."
+			"title": "Ordinační hodiny zubní kliniky v Kolíně",
+			"description": "Ordinační hodiny zubní kliniky Natadent v Kolíně. Přehled, kdy ordinují jednotliví lékaři a specialisté. Objednejte se online na vhodný termín."
 		},
 
 		"title": "Ordinační hodiny týmu",

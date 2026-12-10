@@ -38,7 +38,7 @@ export default async function WorkingHours({
 	params: Promise<{ locale: string }>;
 }) {
 	const { locale } = await params;
-	const t = await getTranslations("workingHours");
+	const t = await getTranslations();
 
 	const getWeekday = (index: number) => {
 		// Day 0 in Intl = Sunday, so +1 shifts to Monday
@@ -63,8 +63,8 @@ export default async function WorkingHours({
 	return (
 		<main className="our-team">
 			<Container>
-				<Breadcrumbs title="Team Working Hours" url={`/${locale}/${page}`} />
-				<h1 className="page__title">Team Working Hours</h1>
+				<Breadcrumbs title={t("nav.openingHours")} url={`/${locale}/${page}`} />
+				<h1 className="page__title">{t("workingHours.title")}</h1>
 				<div className="our-team-wrapper">
 					<div className="our-team__grid">
 						{members.map((member, index) => {
@@ -149,10 +149,10 @@ export default async function WorkingHours({
 																className={`working-hours__indicator ${isWorkingNow ? "working-hours__indicator--active" : isLunch ? "working-hours__indicator--lunch" : ""}`}
 															></span>
 															{isWorkingNow
-																? t("atWork")
+																? t("workingHours.atWork")
 																: isLunch
-																	? t("lunch")
-																	: t("notAtWork")}
+																	? t("workingHours.lunch")
+																	: t("workingHours.notAtWork")}
 														</span>
 													)}
 												</li>

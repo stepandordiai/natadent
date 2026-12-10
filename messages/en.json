@@ -1,6 +1,8 @@
 {
 	"nav": {
-		"ourClinic": "Our Clinic"
+		"ourClinic": "Our Clinic",
+		"openingHours": "Opening Hours",
+		"privacyPolicy": "Privacy Policy"
 	},
 
 	"home_title": "Home",
@@ -224,11 +226,11 @@
 
 	"workingHours": {
 		"meta": {
-			"title": "Team Working Hours",
-			"description": "Overview of working hours for individual doctors and team members at the Natadent clinic in Kolín. Find out when our dentists and specialists are available."
+			"title": "Opening Hours of the Dental Clinic in Kolín",
+			"description": "Opening hours of Natadent dental clinic in Kolín. See when each dentist and specialist is available, and book your appointment online."
 		},
 
-		"title": "Team Working Hours",
+		"title": "Team Opening Hours",
 		"lunch": "Lunch break",
 		"atWork": "At work",
 		"notAtWork": "Off work"

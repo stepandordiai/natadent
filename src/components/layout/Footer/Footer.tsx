@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 import Container from "@/components/Container/Container";
 import CopyBtn from "@/components/CopyBtn/CopyBtn";
-import { Link } from "@/i18n/navigation";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import "./Footer.scss";
+import { EMAIL, TEL } from "@/lib/constants";
+import pages from "@/data/pages.json";
 
 const Footer = () => {
 	const t = useTranslations();
@@ -71,75 +72,30 @@ const Footer = () => {
 					<div className="footer-middle__nav-list-wrapper">
 						<p>{t("footer.nav_title")}</p>
 						<ul>
-							<li>
-								<Link
-									className={pathname === "/" ? activeLink : inactiveLink}
-									href="/"
-								>
-									{t("home_title")}
-								</Link>
-							</li>
-							<li>
-								<Link
-									className={
-										pathname === "/ordinacni-hodiny" ? activeLink : inactiveLink
-									}
-									href="/ordinacni-hodiny"
-								>
-									Ordinační hodiny
-								</Link>
-							</li>
-							<li>
-								<Link
-									className={
-										pathname === "/kontakty" ? activeLink : inactiveLink
-									}
-									href="/kontakty"
-								>
-									{t("contacts_title")}
-								</Link>
-							</li>
-						</ul>
-					</div>
-					<div className="footer-middle__nav-list-wrapper">
-						<p>{t("about_us_title")}</p>
-						<ul>
-							<li>
-								<Link
-									className={pathname === "/cenik" ? activeLink : inactiveLink}
-									href="/cenik"
-								>
-									{t("price_list_title")}
-								</Link>
-							</li>
-							<li>
-								<Link
-									className={
-										pathname === "/galerie-usmevu" ? activeLink : inactiveLink
-									}
-									href="/galerie-usmevu"
-								>
-									{t("smile_gallery_title")}
-								</Link>
-								<Link
-									className={
-										pathname === "/nase-klinika" ? activeLink : inactiveLink
-									}
-									href="/nase-klinika"
-								>
-									Naše klinika
-								</Link>
-							</li>
+							{pages.map((page) => {
+								return (
+									<li key={page.label}>
+										<Link
+											className={
+												pathname === page.path ? activeLink : inactiveLink
+											}
+											href={page.path}
+										>
+											{t(page.label)}
+										</Link>
+									</li>
+								);
+							})}
 						</ul>
 					</div>
 					<div className="footer-middle__contacts-wrapper">
 						<p>{t("contacts_title")}</p>
 						<ul>
 							<li>
-								<a href="tel:+420773853539">+420 773 853 539</a>
+								<a href={`tel:${TEL}`}>{TEL}</a>
 							</li>
 							<li>
-								<a href="mailto:info@natadent.cz">info@natadent.cz</a>
+								<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 							</li>
 							<li>
 								<a
@@ -156,7 +112,7 @@ const Footer = () => {
 						<ul>
 							<li>
 								<Link href="/zasady-ochrany-osobnich-udaju">
-									Zásady zpracování osobních údajů
+									{t("nav.privacyPolicy")}
 								</Link>
 							</li>
 							<li>

@@ -1,0 +1,26 @@
+[
+	{
+		"label": "home_title",
+		"path": "/"
+	},
+	{
+		"label": "price_list_title",
+		"path": "/cenik"
+	},
+	{
+		"label": "nav.openingHours",
+		"path": "/ordinacni-hodiny"
+	},
+	{
+		"label": "nav.ourClinic",
+		"path": "/nase-klinika"
+	},
+	{
+		"label": "smile_gallery_title",
+		"path": "/galerie-usmevu"
+	},
+	{
+		"label": "contacts_title",
+		"path": "/kontakty"
+	}
+]

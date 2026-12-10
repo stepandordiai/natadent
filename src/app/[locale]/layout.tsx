@@ -2,20 +2,18 @@ import { Lexend } from "next/font/google";
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer/Footer";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import Loading from "@/components/Loading/Loading";
 import { BASE_URL } from "@/lib/constants";
 import Header from "@/components/layout/Header/Header";
-import Banner from "@/components/Banner/Banner";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import "@/styles/globals.scss";
 import PageLoader from "@/components/PageLoader/PageLoader";
+import "@/styles/globals.scss";
 
 const lexend = Lexend({
-	variable: "--montserrat-font",
+	variable: "--lexend-font",
 	weight: ["400", "500"],
-	subsets: ["latin"],
+	subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
@@ -51,7 +49,7 @@ export default async function LocaleLayout({
 				{/* <Loading /> */}
 				<NextIntlClientProvider locale={locale}>
 					<PageLoader>
-						<Banner />
+						{/* <Banner /> */}
 						<Header />
 						{children}
 						<Footer />
