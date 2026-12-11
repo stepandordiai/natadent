@@ -153,20 +153,24 @@
 		"rights": "Všechna práva vyhrazena"
 	},
 
+	"from": "od",
 	"services": {
 		"examination": {
 			"title": "Vyšetření",
+			"desc": "Komplexní zubní vyšetření zaměřené na kontrolu stavu zubů, dásní a celé dutiny ústní. Součástí je diagnostika kazů a zánětů, návrh vhodné léčby a doporučení pro správnou dentální hygienu. Vyšetřujeme dospělé i děti.",
 			"1": "Konzultace dospělý",
 			"2": "Konzultace dítě do 15 let"
 		},
 		"dentalHygiene": {
 			"title": "Dentální hygiena",
+			"desc": "Profesionální dentální hygiena pomáhá předcházet zubnímu kazu, zánětu dásní a parodontóze. Zahrnuje odstranění zubního kamene, plaku a pigmentací, leštění zubů a individuální doporučení pro domácí péči. Nabízíme ji i pro děti.",
 			"1": "Dentální hygiena základní bez kartáčků",
 			"2": "Dentální hygiena komplexní - kartáčky, léčebný plán",
 			"3": "Dentální hygiena děti do 14 let"
 		},
 		"whitening": {
 			"title": "Bělení",
+			"desc": "Profesionální bělení zubů systémem BlancOne je bezpečný a efektivní způsob, jak získat zářivější úsměv. Odstraňuje pigmentace způsobené jídlem, nápoji nebo kouřením. Na výběr je ošetření v ordinaci i domácí bělení.",
 			"1": "Dentalní hygiena a bělení BlancOne Click- obě čelisti",
 			"2": "BlancOne Click - obě čelisti",
 			"3": "BlancOne Touch- intenzivní bělení",
@@ -175,6 +179,7 @@
 		},
 		"fillings": {
 			"title": "Výplně",
+			"desc": "Fotokompozitní výplně slouží k ošetření zubního kazu a obnovení přirozeného tvaru i funkce zubu. Používáme estetické materiály, které barevně odpovídají vašim zubům a mají dlouhou životnost.",
 			"1": "Fotokompozitní výplň I ploška",
 			"2": "Fotokompozitní výplň II plošky",
 			"3": "Fotokompozitní výplň III plošky",
@@ -182,6 +187,7 @@
 		},
 		"endodontics": {
 			"title": "Endodoncie",
+			"desc": "Endodontické ošetření, tedy ošetření kořenových kanálků, slouží k záchraně zubu postiženého hlubokým kazem nebo zánětem. Pracujeme i pod mikroskopem, což umožňuje přesné a šetrné ošetření i složitých případů.",
 			"1": "Endodontické ošetření nadstandartní I",
 			"2": "Endodontické ošetření nadstandartní II",
 			"3": "Endodontické ošetření nadstandartní III",
@@ -196,6 +202,7 @@
 		},
 		"surgery": {
 			"title": "Chirurgie",
+			"desc": "Provádíme jednoduchá i chirurgická vytažení zubů s důrazem na šetrnost, bezpečnost a komfort pacienta. Používáme moderní postupy a kvalitní anestezii pro pohodlný průběh i rychlé hojení.",
 			"1": "Ekstrakce jednoducha",
 			"2": "Extrakce chirurgicka"
 		},

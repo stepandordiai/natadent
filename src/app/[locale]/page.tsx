@@ -7,58 +7,29 @@ import { routing } from "@/i18n/routing";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import "./styles.scss";
 
-const services = [
-	{
-		name: "Vysetreni",
-		img: "/01.png",
-		desc: "Komplexní zubní vyšetření zaměřené na kontrolu stavu zubů, dásní a celé dutiny ústní. Součástí je diagnostika kazů, zánětů a dalších problémů, návrh vhodné léčby a doporučení pro správnou dentální hygienu. Pravidelné vyšetření pomáhá předcházet vážnějším komplikacím a udržet zdravý a krásný úsměv.",
-	},
-	{
-		name: "Administrativa",
-		img: "/02.png",
-		desc: "Zajišťujeme kompletní administrativní servis spojený s vaším ošetřením. Pomůžeme s registrací, plánováním termínů, vedením zdravotní dokumentace i komunikací se zdravotními pojišťovnami. Naším cílem je zajistit pohodlný a bezproblémový průběh vaší návštěvy.",
-	},
-	{
-		name: "Dentální hygiena",
-		img: "/03.png",
-		desc: "Profesionální dentální hygiena pomáhá předcházet vzniku zubního kazu, zánětu dásní a parodontózy. Součástí ošetření je odstranění zubního kamene, plaku a pigmentací, leštění zubů a individuální doporučení správné domácí péče. Pravidelná dentální hygiena přispívá ke zdravému chrupu, svěžímu dechu a krásnému úsměvu.",
-	},
-	{
-		name: "Bělení",
-		img: "/04.png",
-		desc: "Profesionální bělení zubů je bezpečný a efektivní způsob, jak získat zářivější a bělejší úsměv. Používáme moderní a šetrné metody, které pomáhají odstranit pigmentace způsobené jídlem, nápoji nebo kouřením. Výsledkem jsou viditelně světlejší zuby a přirozeně krásný úsměv.",
-	},
-	{
-		name: "Výplně",
-		img: "/05.png",
-		desc: "Zubní výplně slouží k ošetření zubního kazu a obnovení přirozeného tvaru i funkce zubu. Používáme kvalitní a estetické materiály, které barevně odpovídají vašim zubům a zajišťují dlouhou životnost ošetření. Naším cílem je zachovat zdraví chrupu a přirozený vzhled vašeho úsměvu.",
-	},
-	{
-		name: "Retainery, dlahy",
-		img: "/01.png",
-		desc: "Retainery a ochranné dlahy pomáhají udržet správné postavení zubů po ortodontické léčbě a chrání chrup před nadměrným zatížením či skřípáním zubů. Zhotovujeme individuálně přizpůsobené dlahy pro maximální pohodlí, ochranu a dlouhodobé zachování zdravého úsměvu.",
-	},
-	{
-		name: "Endodoncie",
-		img: "/02.png",
-		desc: "Endodontické ošetření, známé také jako ošetření kořenových kanálků, slouží k záchraně zubu postiženého hlubokým kazem nebo zánětem. Pomocí moderních metod důkladně vyčistíme a ošetříme kořenový systém zubu, čímž pomáháme odstranit bolest a zachovat vlastní zub co nejdéle. Ošetření provádíme šetrně a s důrazem na komfort pacienta.",
-	},
-	{
-		name: "Chirurgie",
-		img: "/03.png",
-		desc: "Provádíme široké spektrum stomatochirurgických zákroků s důrazem na šetrnost, bezpečnost a komfort pacienta. Mezi nejčastější výkony patří extrakce zubů, chirurgické odstranění zubů moudrosti či ošetření zánětlivých ložisek. Používáme moderní postupy a kvalitní anestezii pro co nejpohodlnější průběh ošetření i rychlé hojení.",
-	},
-	{
-		name: "Proteticke faze ordinacni",
-		img: "/04.png",
-		desc: "Protetické ošetření v ordinační fázi zahrnuje přípravu zubů, otisky, dočasné náhrady a další kroky potřebné pro zhotovení kvalitních protetických prací. Dbáme na preciznost, funkčnost i estetiku, aby výsledné korunky, můstky či náhrady dokonale odpovídaly vašim potřebám a přirozenému vzhledu chrupu.",
-	},
-	{
-		name: "Samoplátci",
-		img: "/05.png",
-		desc: "Poskytujeme kvalitní stomatologickou péči také samoplátcům bez omezení zdravotní pojišťovnou. Nabízíme individuální přístup, moderní ošetření a transparentní cenovou politiku. Díky tomu si můžete zvolit péči a materiály přesně podle svých potřeb a očekávání.",
-	},
-];
+import services from "@/data/services.json";
+
+const categories = [
+	{ key: "examination", desc: "services.examination.desc" },
+	{ key: "dentalHygiene", desc: "services.dentalHygiene.desc" },
+	{ key: "whitening", desc: "services.whitening.desc" },
+	{ key: "fillings", desc: "services.fillings.desc" },
+	{ key: "endodontics", desc: "services.endodontics.desc" },
+	{ key: "surgery", desc: "services.surgery.desc" },
+].map((category) => {
+	const offerings = services.filter(
+		(service) => service.type === `services.${category.key}.title`,
+	);
+
+	return {
+		...category,
+		count: offerings.length,
+		startingPrice:
+			offerings.length > 0
+				? Math.min(...offerings.map((service) => service.price))
+				: null,
+	};
+});
 
 export async function generateMetadata({
 	params,
@@ -195,48 +166,27 @@ export default async function Home({
 					</div>
 					<div className="home__services" id="sluzby">
 						<h2 className="home__services-title">{t("services_title")}</h2>
-						<div>
-							{services.map((s, i) => {
-								if (i % 2 === 0) {
-									return (
-										<div key={i} className="service-grid-odd">
-											<div className="empty-container"></div>
-											<div>
-												<h3 className="service__title">({i + 1})</h3>
-												<div className="img-container">
-													<img className="service__img" src={s.img} alt="" />
-												</div>
-											</div>
-											<div>
-												<h3 className="service__title">{s.name}</h3>
-												<div className="text-container">
-													<p>{s.desc}</p>
-													<a href="#">Learn more</a>
-												</div>
-											</div>
-										</div>
-									);
-								} else {
-									return (
-										<div key={i} className="service-grid-odd">
-											<div>
-												<h3 className="service__title">({i + 1})</h3>
-												<div className="img-container">
-													<img className="service__img" src={s.img} alt="" />
-												</div>
-											</div>
-											<div>
-												<h3 className="service__title">{s.name}</h3>
-												<div className="text-container">
-													<p>{s.desc}</p>
-													<a href="#">Learn more</a>
-												</div>
-											</div>
-											<div className="empty-container"></div>
-										</div>
-									);
-								}
-							})}
+						<div className="home__services-grid">
+							{categories.map((category, i) => (
+								<div key={category.key} className="home__service-card">
+									<div>
+										<span>({`0${i + 1}`})</span>
+										<h3 className="home__service-card-heading">
+											{t(`services.${category.key}.title`)}
+										</h3>
+									</div>
+									<p>{t(category.desc)}</p>
+									{/* <div className="home__service-card-info"> */}
+									{/* <span>{category.count} services</span> */}
+									{category.startingPrice !== null && (
+										<span style={{ marginLeft: "auto", marginTop: "auto" }}>
+											{t("from")}{" "}
+											{category.startingPrice.toLocaleString(locale)} Kč
+										</span>
+									)}
+									{/* </div> */}
+								</div>
+							))}
 						</div>
 					</div>
 				</Container>

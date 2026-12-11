@@ -139,35 +139,17 @@
 	gap: 30px;
 }
 
-.home__service {
-	position: relative;
-	width: 100%;
-	@include flex-center;
+.home__service-card {
+	padding: 30px;
+	background: var(--bg-clr);
+	border-radius: 30px;
+	display: flex;
 	flex-direction: column;
 	gap: 15px;
-	height: 180px;
-	background: var(--bg-clr);
-	border-radius: 90px;
-	padding: 0 45px;
-	cursor: pointer;
-	opacity: 0;
-	transform: translateY(30px);
-	transition: all 0.3s;
 
-	h4 {
+	h3 {
 		font-weight: 500;
-		font-size: 1.2rem;
-		text-align: center;
-	}
-
-	p {
-		font-weight: 200;
-		text-align: center;
-	}
-
-	&:hover {
-		transform: translateY(-5px);
-		box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+		font-size: 1.5rem;
 	}
 }
 

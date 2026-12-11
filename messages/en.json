@@ -153,20 +153,24 @@
 		"rights": "All rights reserved"
 	},
 
+	"from": "from",
 	"services": {
 		"examination": {
 			"title": "Examination",
+			"desc": "A comprehensive dental check-up covering your teeth, gums and the whole oral cavity. It includes diagnosis of cavities and inflammation, a proposed treatment plan and advice on proper dental hygiene. We examine both adults and children.",
 			"1": "Adult consultation",
 			"2": "Consultation for child under 15"
 		},
 		"dentalHygiene": {
 			"title": "Dental Hygiene",
+			"desc": "Professional dental hygiene helps prevent cavities, gum inflammation and periodontal disease. It includes removal of tartar, plaque and stains, polishing and personalised advice for home care. Also available for children.",
 			"1": "Basic dental hygiene without toothbrushes",
 			"2": "Comprehensive dental hygiene - toothbrushes, treatment plan",
 			"3": "Dental hygiene for children under 14"
 		},
 		"whitening": {
 			"title": "Whitening",
+			"desc": "Professional BlancOne teeth whitening is a safe and effective way to get a brighter smile. It removes stains caused by food, drinks or smoking. Choose between in-clinic treatment and home whitening.",
 			"1": "Dental hygiene and BlancOne Click whitening - both jaws",
 			"2": "BlancOne Click - both jaws",
 			"3": "BlancOne Touch - intensive whitening",
@@ -175,6 +179,7 @@
 		},
 		"fillings": {
 			"title": "Fillings",
+			"desc": "Photocomposite fillings treat tooth decay and restore the natural shape and function of the tooth. We use aesthetic materials that match the colour of your teeth and last a long time.",
 			"1": "Photocomposite filling I surface",
 			"2": "Photocomposite filling II surfaces",
 			"3": "Photocomposite filling III surfaces",
@@ -182,6 +187,7 @@
 		},
 		"endodontics": {
 			"title": "Endodontics",
+			"desc": "Endodontic (root canal) treatment saves a tooth affected by deep decay or inflammation. We also work under a microscope, which allows precise and gentle treatment even in complex cases.",
 			"1": "Standard endodontic treatment I",
 			"2": "Standard endodontic treatment II",
 			"3": "Standard endodontic treatment III",
@@ -196,6 +202,7 @@
 		},
 		"surgery": {
 			"title": "Surgery",
+			"desc": "We perform simple and surgical tooth extractions with a focus on gentleness, safety and patient comfort. We use modern techniques and quality anesthesia for a comfortable procedure and quick healing.",
 			"1": "Simple extraction",
 			"2": "Surgical extraction"
 		},

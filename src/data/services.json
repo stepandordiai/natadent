@@ -107,7 +107,6 @@
 	{
 		"id": 16,
 		"name": "services.endodontics.2",
-
 		"price": 4800,
 		"time": 60,
 		"type": "services.endodontics.title"
@@ -115,7 +114,6 @@
 	{
 		"id": 17,
 		"name": "services.endodontics.3",
-
 		"price": 6000,
 		"time": 75,
 		"type": "services.endodontics.title"
@@ -123,7 +121,6 @@
 	{
 		"id": 18,
 		"name": "services.endodontics.4",
-
 		"price": 1600,
 		"time": 20,
 		"type": "services.endodontics.title"
@@ -131,7 +128,6 @@
 	{
 		"id": 19,
 		"name": "services.endodontics.5",
-
 		"price": 4800,
 		"time": 60,
 		"type": "services.endodontics.title"
@@ -139,7 +135,6 @@
 	{
 		"id": 20,
 		"name": "services.endodontics.6",
-
 		"price": 6000,
 		"time": 75,
 		"type": "services.endodontics.title"
@@ -147,7 +142,6 @@
 	{
 		"id": 21,
 		"name": "services.endodontics.7",
-
 		"price": 7200,
 		"time": 90,
 		"type": "services.endodontics.title"
@@ -206,7 +200,6 @@
 	{
 		"id": 29,
 		"name": "services.selfPayers.2",
-
 		"price": 2400,
 		"time": 30,
 		"type": "services.selfPayers.title"
@@ -214,7 +207,6 @@
 	{
 		"id": 30,
 		"name": "services.selfPayers.3",
-
 		"price": 2400,
 		"time": 30,
 		"type": "services.selfPayers.title"
@@ -222,7 +214,6 @@
 	{
 		"id": 31,
 		"name": "services.selfPayers.4",
-
 		"price": 1200,
 		"time": 15,
 		"type": "services.selfPayers.title"
@@ -230,7 +221,6 @@
 	{
 		"id": 32,
 		"name": "services.selfPayers.5",
-
 		"price": 1200,
 		"time": 15,
 		"type": "services.selfPayers.title"
@@ -238,7 +228,6 @@
 	{
 		"id": 33,
 		"name": "services.selfPayers.6",
-
 		"price": 1200,
 		"time": 15,
 		"type": "services.selfPayers.title"
@@ -246,7 +235,6 @@
 	{
 		"id": 34,
 		"name": "services.selfPayers.7",
-
 		"price": 1200,
 		"time": 15,
 		"type": "services.selfPayers.title"
@@ -254,7 +242,6 @@
 	{
 		"id": 35,
 		"name": "services.selfPayers.8",
-
 		"price": 800,
 		"time": 10,
 		"type": "services.selfPayers.title"
@@ -262,7 +249,6 @@
 	{
 		"id": 36,
 		"name": "services.selfPayers.9",
-
 		"price": 400,
 		"time": 5,
 		"type": "services.selfPayers.title"
@@ -270,7 +256,6 @@
 	{
 		"id": 37,
 		"name": "services.selfPayers.10",
-
 		"price": 160,
 		"time": 2,
 		"type": "services.selfPayers.title"
@@ -278,7 +263,6 @@
 	{
 		"id": 38,
 		"name": "services.selfPayers.11",
-
 		"price": 80,
 		"time": 1,
 		"type": "services.selfPayers.title"
@@ -286,7 +270,6 @@
 	{
 		"id": 39,
 		"name": "services.selfPayers.12",
-
 		"price": 80,
 		"time": 1,
 		"type": "services.selfPayers.title"
@@ -294,7 +277,6 @@
 	{
 		"id": 40,
 		"name": "services.selfPayers.13",
-
 		"price": 320,
 		"time": 4,
 		"type": "services.selfPayers.title"
@@ -302,7 +284,6 @@
 	{
 		"id": 41,
 		"name": "services.selfPayers.14",
-
 		"price": 80,
 		"time": 1,
 		"type": "services.selfPayers.title"
@@ -310,7 +291,6 @@
 	{
 		"id": 42,
 		"name": "services.selfPayers.15",
-
 		"price": 160,
 		"time": 2,
 		"type": "services.selfPayers.title"
@@ -318,7 +298,6 @@
 	{
 		"id": 43,
 		"name": "services.selfPayers.16",
-
 		"price": 160,
 		"time": 2,
 		"type": "services.selfPayers.title"
@@ -326,7 +305,6 @@
 	{
 		"id": 44,
 		"name": "services.selfPayers.17",
-
 		"price": 320,
 		"time": 4,
 		"type": "services.selfPayers.title"
@@ -334,7 +312,6 @@
 	{
 		"id": 45,
 		"name": "services.selfPayers.18",
-
 		"price": 400,
 		"time": 5,
 		"type": "services.selfPayers.title"
@@ -342,7 +319,6 @@
 	{
 		"id": 46,
 		"name": "services.selfPayers.19",
-
 		"price": 320,
 		"time": 4,
 		"type": "services.selfPayers.title"
@@ -350,7 +326,6 @@
 	{
 		"id": 47,
 		"name": "services.selfPayers.20",
-
 		"price": 80,
 		"time": 1,
 		"type": "services.selfPayers.title"

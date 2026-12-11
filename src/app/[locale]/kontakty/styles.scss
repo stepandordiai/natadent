@@ -177,6 +177,7 @@
 .contacts__maps-container {
 	display: flex;
 	gap: 30px;
+	padding: 0 30px;
 
 	div {
 		width: 100%;
@@ -190,9 +191,18 @@
 	margin-bottom: 30px;
 }
 
+.contacts__map-wrapper {
+	background: var(--accent-clr);
+	padding: 15px;
+	border-radius: 30px;
+	display: grid;
+	place-items: center;
+}
+
 .contacts__map {
 	height: 300px;
 	width: 100%;
+	border-radius: 15px;
 }
 
 @media (max-width: 1200px) {
@@ -221,6 +231,10 @@
 	}
 
 	.contacts-form {
+		padding: 0 15px;
+	}
+
+	.contacts__maps-container {
 		padding: 0 15px;
 	}
 }
