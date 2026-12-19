@@ -1,4 +1,4 @@
-import { Lexend } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer/Footer";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -10,10 +10,10 @@ import { setRequestLocale } from "next-intl/server";
 import PageLoader from "@/components/PageLoader/PageLoader";
 import "@/styles/globals.scss";
 
-const lexend = Lexend({
-	variable: "--lexend-font",
+const googleSans = Google_Sans({
+	variable: "--google-sans-font",
 	weight: ["400", "500"],
-	subsets: ["latin", "latin-ext"],
+	subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
 });
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export default async function LocaleLayout({
 	setRequestLocale(locale);
 
 	return (
-		<html lang={locale} className={lexend.variable}>
+		<html lang={locale} className={googleSans.variable}>
 			<body>
 				{/* <Loading /> */}
 				<NextIntlClientProvider locale={locale}>
