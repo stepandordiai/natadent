@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import LngSelect from "@/components/common/LngSelect/LngSelect";
 import { useState } from "react";
 import Container from "@/components/Container/Container";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import { EMAIL, TEL } from "@/lib/constants";
