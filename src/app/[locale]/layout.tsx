@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import PageLoader from "@/components/PageLoader/PageLoader";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.scss";
 
 const googleSans = Google_Sans({
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
 					</PageLoader>
 				</NextIntlClientProvider>
 				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	);
