@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "classnames": "^2.5.1",
     "next": "16.2.3",
     "next-intl": "^4.9.0",
