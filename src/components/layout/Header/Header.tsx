@@ -4,8 +4,7 @@ import { useTranslations } from "next-intl";
 import LngSelect from "@/components/common/LngSelect/LngSelect";
 import { useState } from "react";
 import Container from "@/components/Container/Container";
-import { Link } from "@/i18n/navigation";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname, Link } from "@/i18n/navigation";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import { EMAIL, TEL } from "@/lib/constants";
 import pages from "@/data/pages.json";
@@ -16,25 +15,12 @@ const Header = () => {
 	const pathname = usePathname();
 
 	const [isMenuActive, setIsMenuActive] = useState(false);
-	const [menuDdExpanded, setMenuDdExpanded] = useState(false);
 	const inactiveLink = "nav__link";
 	const activeLink = "nav__link nav__link--active";
-
-	const inactiveMenuDdLink = "menu__dd-link js-menu__link";
-	const activeMenuDdLink = "menu__dd-link js-menu__link menu__link--active";
 
 	function handleMenu() {
 		setIsMenuActive((prev) => !prev);
 	}
-
-	const handleMenuDd = () => {
-		setMenuDdExpanded((prev) => !prev);
-	};
-
-	const handleMenuOnLinkClick = () => {
-		setIsMenuActive(false);
-		setMenuDdExpanded(false);
-	};
 
 	return (
 		<header className="header">
@@ -90,6 +76,7 @@ const Header = () => {
 								return (
 									<li key={page.label} className="menu-item">
 										<Link
+											onClick={() => setIsMenuActive(false)}
 											className={
 												pathname === page.path ? activeLink : inactiveLink
 											}

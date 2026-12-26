@@ -55,8 +55,8 @@
 
 	"home": {
 		"meta": {
-			"title": "Zubní klinika Kolín | Natadent – moderní stomatologie",
-			"description": "Zubní klinika Natadent v Kolíně. Bezbolestné ošetření s analgosedací i v celkové anestezii, dentální hygiena, bělení a další služby. Objednejte se online."
+			"title": "Zubař Kolín | Zubní klinika Natadent",
+			"description": "Hledáte zubaře v Kolíně? Zubní klinika Natadent ošetřuje dospělé i děti: dentální hygiena, bělení, výplně i kanálky pod mikroskopem. Objednejte se online."
 		},
 		"heading": "Zubní klinika Natadent v Kolíně",
 		"title": "Záleží nám na tvém úsměvu",
@@ -74,27 +74,24 @@
 
 	"priceList": {
 		"meta": {
-			"title": "Ceník stomatologických služeb | Natadent Kolín",
-			"description": "Aktuální ceník zubní kliniky Natadent v Kolíně. Transparentní ceny za dentální hygienu, bělení zubů, výplně, endodoncii a stomatochirurgii. Bez skrytých poplatků."
+			"title": "Ceník zubaře v Kolíně – hygiena a bělení",
+			"description": "Ceník zubní kliniky Natadent v Kolíně. Dentální hygiena a bělení od 1 800 Kč, bílé výplně od 1 200 Kč, ošetření kanálků. Objednejte se online."
 		}
 	},
 
 	"smileGallery": {
 		"meta": {
-			"title": "Galerie úsměvů – proměny pacientů | Natadent Kolín",
-			"description": "Prohlédněte si reálné proměny úsměvů našich pacientů. Fotografie před a po ošetření na zubní klinice Natadent v Kolíně – bělení, výplně, estetická stomatologie."
+			"title": "Galerie úsměvů – před a po ošetření v Kolíně",
+			"description": "Fotografie před a po ošetření skutečných pacientů zubní kliniky Natadent v Kolíně. Podívejte se na výsledky naší práce a objednejte se online."
 		}
 	},
-
 	"ourClinic": {
 		"meta": {
-			"title": "Naše klinika – prostředí a vybavení | Natadent Kolín",
-			"description": "Nahlédněte do prostředí zubní kliniky Natadent v Kolíně. Moderní vybavení, příjemné a komfortní zázemí pro bezbolestné a profesionální stomatologické ošetření."
+			"title": "Naše klinika – fotografie ordinace v Kolíně",
+			"description": "Podívejte se, jak to vypadá na zubní klinice Natadent v Kolíně. Fotografie prostředí, kde ošetřujeme dospělé i děti. Objednejte se online."
 		},
-
 		"heading": "Galerie kliniky"
 	},
-
 	"price_data": {
 		"all_title": "Vše",
 		"braces_title": "Rovnátka",
@@ -118,8 +115,8 @@
 
 	"contacts": {
 		"meta": {
-			"title": "Kontakt",
-			"description": "Kontaktujte zubní kliniku Natadent v Kolíně. Najdete zde adresu, telefon, e-mail i ordinační dobu. Rádi vám pomůžeme s objednáním i dotazy týkajícími se zubní péče."
+			"title": "Kontakt a objednání – zubař Kolín",
+			"description": "Zubní klinika Natadent, Pod Hroby 1026, Kolín. Volejte 773 853 539 nebo se objednejte online. Otevřeno Po–Pá 9:00–12:00 a 12:30–16:00."
 		},
 		"heading": "Kontakt",
 		"subheading": "Máte dotaz nebo si chcete rezervovat termín? Kontaktujte nás prostřednictvím formuláře, telefonu nebo e-mailu. Rádi vám pomůžeme.",
@@ -230,13 +227,11 @@
 			"20": "cementování prov. Práce"
 		}
 	},
-
 	"workingHours": {
 		"meta": {
 			"title": "Ordinační hodiny zubní kliniky v Kolíně",
-			"description": "Ordinační hodiny zubní kliniky Natadent v Kolíně. Přehled, kdy ordinují jednotliví lékaři a specialisté. Objednejte se online na vhodný termín."
+			"description": "Zubní klinika Natadent v Kolíně ordinuje i v sobotu. Podívejte se, kdy jsou v ordinaci Natalija Tomyšynec a Vladimir Kedelidze, a objednejte se online."
 		},
-
 		"title": "Ordinační hodiny týmu",
 		"lunch": "Polední pauza",
 		"atWork": "V pracovní době",

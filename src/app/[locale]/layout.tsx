@@ -48,10 +48,8 @@ export default async function LocaleLayout({
 	return (
 		<html lang={locale} className={googleSans.variable}>
 			<body>
-				{/* <Loading /> */}
 				<NextIntlClientProvider locale={locale}>
 					<PageLoader>
-						{/* <Banner /> */}
 						<Header />
 						{children}
 						<Footer />

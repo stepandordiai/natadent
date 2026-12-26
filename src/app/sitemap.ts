@@ -12,7 +12,6 @@ const staticPaths = [
 	"/zasady-ochrany-osobnich-udaju",
 ];
 
-// TODO: learn this
 function entries(path: string): MetadataRoute.Sitemap {
 	const languages: Record<string, string> = Object.fromEntries(
 		routing.locales.map((l) => [l, `${BASE_URL}/${l}${path}`]),

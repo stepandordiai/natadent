@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Container from "@/components/Container/Container";
 import CopyBtn from "@/components/CopyBtn/CopyBtn";
 import Breadcrumbs from "@/components/common/Breadcrumbs/Breadcrumbs";
-import { BASE_URL } from "@/lib/constants";
 import { routing } from "@/i18n/routing";
 import { setRequestLocale } from "next-intl/server";
 import "./styles.scss";
@@ -16,18 +15,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `${BASE_URL}/${l}/${page}`]),
+		routing.locales.map((l) => [l, `/${l}/${page}`]),
 	);
 
 	return {
 		title: "Zásady zpracování osobních údajů (GDPR)",
 		description:
-			"Zásady zpracování osobních údajů společnosti NATADENT s.r.o. v souladu s nařízením GDPR.",
+			"Jak zubní klinika Natadent v Kolíně (NATADENT s.r.o.) zpracovává a chrání osobní údaje pacientů a návštěvníků webu podle GDPR.",
 		alternates: {
-			canonical: `${BASE_URL}/${locale}/${page}`,
+			canonical: `/${locale}/${page}`,
 			languages: {
 				...languages,
-				"x-default": `${BASE_URL}/${routing.defaultLocale}/${page}`,
+				"x-default": `/${routing.defaultLocale}/${page}`,
 			},
 		},
 	};

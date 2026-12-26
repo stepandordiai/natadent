@@ -40,17 +40,16 @@ export async function generateMetadata({
 	const t = await getTranslations({ locale, namespace: "home.meta" });
 
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `${BASE_URL}/${l}/`]),
+		routing.locales.map((l) => [l, `/${l}`]),
 	);
 	return {
-		// TODO: learn this
 		title: { absolute: t("title") },
 		description: t("description"),
 		alternates: {
-			canonical: `${BASE_URL}/${locale}/`,
+			canonical: `/${locale}`,
 			languages: {
 				...languages,
-				"x-default": `${BASE_URL}/${routing.defaultLocale}/`,
+				"x-default": `/${routing.defaultLocale}`,
 			},
 		},
 	};

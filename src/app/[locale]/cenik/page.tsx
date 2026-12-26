@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PriceListClient from "./PriceListClient";
 import { Metadata } from "next";
-import { BASE_URL } from "@/lib/constants";
 import { routing } from "@/i18n/routing";
 import Breadcrumbs from "@/components/common/Breadcrumbs/Breadcrumbs";
 import Container from "@/components/Container/Container";
@@ -18,17 +17,17 @@ export async function generateMetadata({
 	const t = await getTranslations({ locale, namespace: "priceList.meta" });
 
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `${BASE_URL}/${l}/${page}`]),
+		routing.locales.map((l) => [l, `/${l}/${page}`]),
 	);
 
 	return {
 		title: t("title"),
 		description: t("description"),
 		alternates: {
-			canonical: `${BASE_URL}/${locale}/cenik`,
+			canonical: `/${locale}/cenik`,
 			languages: {
 				...languages,
-				"x-default": `${BASE_URL}/${routing.defaultLocale}/${page}`,
+				"x-default": `/${routing.defaultLocale}/${page}`,
 			},
 		},
 	};
